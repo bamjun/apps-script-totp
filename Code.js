@@ -1,3 +1,12 @@
+/**
+ * Generates a 6-digit Time-based One-Time Password (TOTP).
+ *
+ * This function follows the RFC 6238 standard and uses HMAC-SHA1
+ * to generate authentication codes compatible with Google Authenticator.
+ *
+ * @param {string} secret Base32-encoded secret key
+ * @return {string} 6-digit TOTP code
+ */
 function generateTOTP(secret) {
   const key = base32Decode(secret);
 
@@ -12,7 +21,6 @@ function generateTOTP(secret) {
     counter >>= 8;
   }
 
-  // ✅ ArrayBuffer -> byte[] 로 변환
   const msgBytes = Array.from(new Uint8Array(buffer));
 
   const hmac = Utilities.computeHmacSignature(
@@ -33,7 +41,14 @@ function generateTOTP(secret) {
 }
 
 
-
+/**
+ * Decodes a Base32-encoded string into a byte array.
+ *
+ * Used internally for decoding TOTP secret keys.
+ *
+ * @param {string} str Base32-encoded string
+ * @return {number[]} Decoded byte array
+ */
 function base32Decode(str) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
   let bits = "";
